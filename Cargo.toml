@@ -1,0 +1,6 @@
+# Keep Cargo from discovering `codex-rs` when invoked from the repository root.
+# The actual Rust workspace is `codex-rs/Cargo.toml`; use `--manifest-path` or
+# `cd codex-rs` to build Codex.
+[workspace]
+members = []
+exclude = ["codex-rs"]
