@@ -212,24 +212,7 @@ fn parse_fixture(source: &str) -> Result<Fixture, String> {
 }
 
 fn fixture_names(directory: &str) -> Vec<String> {
-    let mut names: Vec<_> = if codex_utils_cargo_bin::runfiles_available()
-        && let Some(manifest) = std::env::var_os("RUNFILES_MANIFEST_FILE")
-    {
-        // Manifest-only runs can lack a fixture directory. Bazel workers with
-        // only a runfiles tree use the same directory lookup as Cargo below.
-        let Some(package) = option_env!("BAZEL_PACKAGE") else {
-            panic!("Bazel runfiles require a Bazel package");
-        };
-        let prefix = format!("_main/{package}/{directory}/");
-        std::fs::read_to_string(manifest)
-            .unwrap()
-            .lines()
-            .filter_map(|line| line.split_whitespace().next())
-            .filter_map(|key| key.strip_prefix(&prefix))
-            .filter(|name| name.ends_with(".md") && !name.contains('/'))
-            .map(str::to_owned)
-            .collect()
-    } else {
+    let mut names: Vec<_> = {
         let directory = codex_utils_cargo_bin::find_resource!(directory).unwrap();
         std::fs::read_dir(directory)
             .unwrap()
@@ -334,13 +317,7 @@ fn export_react_inputs() {
 #[test]
 fn render_fixtures() {
     let update = regeneration_requested(std::env::var_os("UI_TREE_REGENERATE").as_deref());
-    let temporary = update.then(|| {
-        assert!(
-            !codex_utils_cargo_bin::runfiles_available(),
-            "regenerate fixtures with `just test` from a Cargo checkout"
-        );
-        tempfile::tempdir().unwrap()
-    });
+    let temporary = update.then(|| tempfile::tempdir().unwrap());
     let output = temporary
         .as_ref()
         .map(|dir| dir.path().join("captures"))
@@ -356,8 +333,7 @@ fn render_fixtures() {
     } else {
         Mode::Compare
     };
-    // Bazel hands these same captures to the read-only CI verifier.
-    let local = mode == Mode::Compare && !codex_utils_cargo_bin::runfiles_available();
+    let local = mode == Mode::Compare;
     let scratch = (local && output.is_none()).then(|| tempfile::tempdir().unwrap());
     let output = output.or_else(|| scratch.as_ref().map(|dir| dir.path().to_owned()));
     if let Some(dir) = &output {

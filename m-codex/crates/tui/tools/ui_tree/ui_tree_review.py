@@ -223,7 +223,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="HTML report destination")
     parser.add_argument(
-        "--bazel-testlogs", type=Path, help="Read existing Bazel test outputs"
+        "--testlogs", type=Path, help="Read existing test outputs"
     )
     parser.add_argument("--web-references", type=Path)
     args = parser.parse_args()
@@ -258,8 +258,8 @@ def main():
         if args.web_references:
             command.extend(["--web-references", str(args.web_references)])
         status = 0
-        if args.bazel_testlogs is not None:
-            command.extend(["--bazel-testlogs", str(args.bazel_testlogs)])
+        if args.testlogs is not None:
+            command.extend(["--testlogs", str(args.testlogs)])
         else:
             command.append("--parity")
             env = dict(os.environ, UI_TREE_REVIEW_OUTPUT=directory)

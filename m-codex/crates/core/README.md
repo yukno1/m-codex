@@ -2,13 +2,9 @@
 
 This crate implements the business logic for Codex. It is designed to be used by the various Codex UIs written in Rust.
 
-## Wine-exec integration tests
+## Integration test skip macros
 
-On x86-64 Linux, run the shared suite against the Windows exec server with
-`bazel test //codex-rs/core:core-all-wine-exec-test`.
-
-Local execution targets the host OS, Docker targets Linux, and Wine exec targets
-Windows. Choose the skip macro by what the test depends on:
+Choose the skip macro by what the test depends on:
 
 - `skip_if_target_windows!`: Windows target behavior.
 - `skip_if_host_windows!`: Windows host constraints.

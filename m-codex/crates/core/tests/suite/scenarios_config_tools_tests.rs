@@ -107,7 +107,7 @@ async fn live_settings_from_code_mode() -> Result<()> {
     let (server, test) = settings_session().await?;
     let mock = mount_sse_sequence(&server, vec![
         sse(vec![
-            // Cargo and Bazel can order JSON keys differently. Sort before text() serializes the results.
+            // Cargo and CI can order JSON keys differently. Sort before text() serializes the results.
             ev_custom_tool_call("change", "exec", r#"text(ALL_TOOLS.filter(t => t.name.startsWith("codex_settings__")).map(t => t.name));
 const {supported_reasoning_efforts, ...before} = await tools.codex_settings__list({});
 function sortKeys(value) {

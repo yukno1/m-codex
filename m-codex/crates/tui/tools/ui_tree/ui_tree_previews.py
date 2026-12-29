@@ -245,10 +245,10 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--bazel-testlogs", type=Path)
+    source.add_argument("--testlogs", type=Path)
     source.add_argument("--captures", type=Path)
     source.add_argument(
-        "--bazel-outputs", type=Path, help="One unsharded test.outputs directory"
+        "--test-outputs", type=Path, help="One unsharded test.outputs directory"
     )
     parser.add_argument(
         "--before", type=Path, help="Verified base cells for revision comparisons"
@@ -278,7 +278,7 @@ def main():
         args.save_cells.unlink(missing_ok=True)
     before = json.loads(args.before.read_bytes()) if args.before else {}
     cases, errors = read_captures(
-        capture_files(args.captures, args.bazel_testlogs, args.bazel_outputs)
+        capture_files(args.captures, args.testlogs, args.test_outputs)
     )
     font = load_font(UPPER_FONT_PATH, UPPER_FONT_SHA256) | load_font(
         args.font, FONT_SHA256

@@ -71,8 +71,8 @@ best-effort: failed notices are not retried, and the post remains stored. The ne
 notice reconnects after a failed connection. Without this option nothing changes.
 
 For the focused app-server integration test, build the board executable first.
-Package-scoped Cargo tests do not build another package's executable; Bazel supplies
-it through the test's `extra_binaries`. Run these commands from `codex-rs`:
+Package-scoped Cargo tests do not build another package's executable. Run these
+commands from `m-codex`:
 
 ```sh
 cargo build -p codex-message-board-mcp --bin codex-message-board-mcp

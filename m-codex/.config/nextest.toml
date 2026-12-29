@@ -24,7 +24,7 @@ threads-required = "num-test-threads"
 
 [[profile.default.overrides]]
 # These PTY tests must reach reverse search while the startup color reply is still pending.
-# Keep competing tests out of that window, as in tui/BUILD.bazel.
+# Keep competing tests out of that window.
 filter = 'package(codex-tui) & binary(=all) & test(::startup_idle_escape::)'
 threads-required = "num-test-threads"
 

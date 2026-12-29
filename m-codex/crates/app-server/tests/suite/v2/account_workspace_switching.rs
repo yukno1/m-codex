@@ -45,7 +45,7 @@ async fn workspace_switch_validates_and_preserves_managed_login(
 }
 
 // Only the browser sign-in scenario opens the fixed login callback port.
-// Match the generated case name so Bazel can keep its lock users together.
+// Match the generated case name so CI can keep its lock users together.
 #[serial(login_port)]
 async fn sso_sign_in_and_cancel() -> Result<()> {
     run_workspace_switch(SwitchScenario::BrowserSignIn).await

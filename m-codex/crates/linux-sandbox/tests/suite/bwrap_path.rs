@@ -103,7 +103,7 @@ done
 }
 
 fn bwrap_tempdir() -> tempfile::TempDir {
-    // The positive control must be outside a checkout. Bazel runfiles already
+    // The positive control must be outside a checkout. CI runfiles already
     // meet that requirement and can be executable even when TMPDIR is noexec.
     if std::env::var_os("TEST_SRCDIR").is_some() {
         tempfile::tempdir_in(std::env::current_dir().expect("current directory"))

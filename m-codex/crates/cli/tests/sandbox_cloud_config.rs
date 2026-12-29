@@ -169,7 +169,7 @@ files = [{{ path = {file:?}, url_prefixes = ["https://api.example/"] }}]
             "id": "file-policy", "name": "File policy", "contents": policy,
         }]},
     });
-    // The helper starts without Bazel's runfiles environment. Give it the
+    // The helper starts without CI's runfiles environment. Give it the
     // same adjacent bwrap executable it can discover in a local build.
     let codex = if std::env::var_os("CARGO_BIN_EXE_bwrap").is_some() {
         for name in ["codex", "bwrap"] {

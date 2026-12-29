@@ -330,7 +330,7 @@ model_providers.local = {{ name = "local", base_url = "{}/v1", wire_api = "respo
                     model.uri(),
                 )
             } else if command == "restore" {
-                // Bazel may stage the native executable inside the default temporary write grant.
+                // CI may stage the native executable inside the default temporary write grant.
                 "default_permissions=\":read-only\"\ntui.status_line=[\"model\",\"thread-id\",\"thread-name\"]".to_string()
             } else if matches!(command, "start" | "resume-fresh")
                 || (mismatch && command != "mismatch-cancel")

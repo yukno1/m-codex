@@ -26,13 +26,13 @@ python3 codex-rs/tui/tools/ui_tree/ui_tree_review.py /tmp/ui-tree-review.html
 The report uses `uv` with the same pinned rasterizer as regeneration.
 It embeds the PNGs, lists changed variants first and exits unsuccessfully
 on a cell or digest mismatch. A failed test run still reports the other
-variants. Use `--bazel-testlogs bazel-testlogs` to inspect existing captures.
+variants.
 Rust lists the variants discovered in this run in `expected.json` alongside
 the captures. Missing, duplicate or unexpected captures make the report
 incomplete and fail verification. This inventory is generated locally and
 does not restrict adding or removing fixtures.
 
-CI reuses captures from the GNU Linux Bazel tests of the candidate merge
+CI reuses captures from the GNU Linux tests of the candidate merge
 revision. The same required job verifies its snapshots and
 digests. For the optional before images, CI reconstructs the checked-in
 base cells and verifies their pixel digests. A missing or broken base
@@ -72,7 +72,7 @@ and back, and rendering at a nonzero viewport origin.
 Every Markdown variant participates. Rust resolves the input and viewport,
 paints the terminal and exports the actual cells. A normal Cargo fixture run
 uses Python 3 (standard library only) to compare those cells offline. GNU Linux
-Bazel CI runs the same verifier on the collected captures. The browser runs
+CI runs the same verifier on the collected captures. The browser runs
 only during a deliberate reference refresh.
 
 `web-parity.json` pins the browser profile, viewport, tree, measured glyphs

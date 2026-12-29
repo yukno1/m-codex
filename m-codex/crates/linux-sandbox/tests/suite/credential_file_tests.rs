@@ -52,12 +52,6 @@ async fn workspace_credentials_stay_masked_across_host_rotation() {
         PermissionProfile::from_runtime_permissions(&policy, NetworkSandboxPolicy::Enabled);
     let helper = cargo_bin("codex-linux-sandbox").expect("resolve sandbox binary");
     let mut probe = Command::new("python3");
-    if option_env!("BAZEL_PACKAGE").is_some() {
-        probe.env(
-            "CARGO_BIN_EXE_bwrap",
-            cargo_bin("bwrap").expect("resolve bwrap"),
-        );
-    }
     let result = probe
         .args(["-c", include_str!("credential_file_probe.py")])
         .arg(helper)

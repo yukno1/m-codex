@@ -51,7 +51,7 @@ class DigestTest(unittest.TestCase):
                     f'<a href="#sample--{target}">sample</a>', output.read_text()
                 )
 
-    def test_local_bazel_report_fails_on_stale_digest_and_missing_captures(self):
+    def test_local_report_fails_on_stale_digest_and_missing_captures(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             captures = root / "codex-rs/tui/tui-unit-tests/test.outputs/ui-tree-review"
@@ -84,7 +84,7 @@ class DigestTest(unittest.TestCase):
             command = [
                 sys.executable,
                 TOOL.with_name("ui_tree_review.py"),
-                "--bazel-testlogs",
+                "--testlogs",
                 root,
                 report,
             ]
@@ -138,7 +138,7 @@ class DigestTest(unittest.TestCase):
                     [
                         sys.executable,
                         TOOL,
-                        "--bazel-testlogs",
+                        "--testlogs",
                         root,
                         "--revision",
                         "test",
@@ -247,13 +247,13 @@ class DigestTest(unittest.TestCase):
                 self.assertEqual(result.returncode, status, result.stderr)
                 return json.loads((output / "captures.json").read_bytes())["cases"][key]
 
-            args = ["--bazel-outputs", base, "--save-cells", before]
+            args = ["--test-outputs", base, "--save-cells", before]
             digest = capture(base, args, 1)["digest"]
             self.assertFalse(before.exists())
             case["digest"] = digest
             capture(base, args, 0)
             base.rename(root / "saved-base")
-            args = ["--bazel-testlogs", root, "--before", before]
+            args = ["--testlogs", root, "--before", before]
             case.update(actual=[new], difference=0)
             failed = capture(head, args, 1)
             self.assertIn('href. Expected "/old", actual "/new"', failed["problems"][0])
