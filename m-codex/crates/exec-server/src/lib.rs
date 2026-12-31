@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 mod account_auth;
 mod arg0_exec_helper;
 mod capability_discovery;

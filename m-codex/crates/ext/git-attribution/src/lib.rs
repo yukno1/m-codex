@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 mod policy;
 mod world_state;
 

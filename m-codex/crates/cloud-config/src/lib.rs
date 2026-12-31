@@ -3,6 +3,8 @@
 //! This crate owns transport, caching, and refresh behavior for cloud-delivered
 //! config data. Parsing and composition remain in `codex-config`.
 
+#![recursion_limit = "256"]
+
 mod backend;
 mod bundle_loader;
 mod cache;

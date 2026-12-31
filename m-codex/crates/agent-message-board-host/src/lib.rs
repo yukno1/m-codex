@@ -6,6 +6,7 @@
 //! The opt-in local MCP mode uses the generic injection entry point for delivery.
 //! Permanent board deletion uses the thread store's existing host cleanup callback.
 
+#![recursion_limit = "256"]
 #![deny(clippy::print_stdout, clippy::print_stderr)]
 
 use chrono::DateTime;

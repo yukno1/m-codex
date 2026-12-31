@@ -1,5 +1,7 @@
 //! Codex's account-scoped store of Statsig evaluations and its policy-aware HTTP adapter.
 
+#![recursion_limit = "256"]
+
 mod evaluations;
 mod telemetry;
 

@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 pub mod daemon_recovery;
 #[cfg(any(windows, test))]
 mod daemon_shutdown;

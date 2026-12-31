@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 mod agent_message_renderer;
 mod capabilities;
 mod catalog_refresh;

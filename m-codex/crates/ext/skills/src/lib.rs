@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 mod aliases;
 pub mod catalog;
 mod catalog_delta;

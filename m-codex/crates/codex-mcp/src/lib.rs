@@ -1,3 +1,5 @@
+#![recursion_limit = "256"]
+
 pub use auth::McpRequestAuth;
 pub use auth::McpRequestAuthProvider;
 pub use binding::McpBinding;

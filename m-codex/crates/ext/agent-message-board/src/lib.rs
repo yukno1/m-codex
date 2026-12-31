@@ -1,6 +1,8 @@
 //! Constructs configured boards and installs tools over the shared board interface.
 //! Storage, backend behavior and tool implementations live in `codex-message-board`.
 
+#![recursion_limit = "256"]
+
 mod backend;
 mod extension;
 mod mcp;
